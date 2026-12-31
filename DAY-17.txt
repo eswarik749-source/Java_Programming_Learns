@@ -1,0 +1,241 @@
+DAY-17
+
+MERGE SORT 
+
+import java.util.Scanner;
+import java.util.Arrays;
+class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int m = sc.nextInt();
+        int[] a = new int[n];
+        int[] b = new int[m];
+        int[] c = new int[n + m];
+        for (int i = 0; i < n; i++) {
+            a[i] = sc.nextInt();
+        }
+        for (int j = 0; j < m; j++) {
+            b[j] = sc.nextInt();
+        }
+        int i = 0, j = 0, k = 0;
+        while (i < n && j < m) {
+            if (a[i] < b[j]) {
+                c[k] = a[i];
+                i++;
+            } else {
+                c[k] = b[j];
+                j++;
+            }
+            k++;
+        }
+        while (i < n) {
+            c[k] = a[i];
+            i++;
+            k++;
+        }
+        while (j < m) {
+            c[k] = b[j];
+            j++;
+            k++;
+        }
+        System.out.println(Arrays.toString(c));
+        sc.close();
+    }
+}
+OP:
+
+4
+3
+2 3 4 5
+6 7 8 9
+[2, 3, 4, 5, 6, 7, 8]
+
+merge sort using recursion
+
+
+import java.util.*;
+class Merge
+{
+public static void main(String arg[])
+{
+Scanner sc=new Scanner(System.in);
+int n=sc.nextInt();
+int arr[]=new int[n];
+for(int i=0;i<n;i++)
+arr[i]=sc.nextInt();
+int res[]=new int[n];
+mergeSort(arr,res,0,n-1);
+System.out.println(Arrays.toString(arr));
+}
+public static void mergeSort(int arr[],int res[],int low,int high){
+if(high<=low)
+return;
+int mid=low+(high-low)/2;
+mergeSort(arr,res,low,mid);
+mergeSort(arr,res,mid+1,high);
+merge(arr,res,low,mid,high);
+}
+public static void merge(int arr[],int res[],int low,int mid,int high)
+{
+int i=low,j=mid+1,k=low;
+while(i<=mid && j<=high)
+{
+if(arr[i]<arr[j])
+res[k++]=arr[i++];
+else
+res[k++]=arr[j++];
+}
+while(i<=mid)
+res[k++]=arr[i++];
+while(j<=high)
+res[k++]=arr[j++];
+for(int m=low;m<=high;m++)
+arr[m]=res[m];
+}
+}
+
+op:
+
+
+7
+10 20 30 40 50 60 70
+[10, 20, 30, 40, 50, 60, 70]
+
+
+
+merge sort descending
+
+import java.util.*;
+class Merge
+{
+public static void main(String arg[])
+{
+Scanner sc=new Scanner(System.in);
+int n=sc.nextInt();
+int arr[]=new int[n];
+for(int i=0;i<n;i++)
+arr[i]=sc.nextInt();
+int res[]=new int[n];
+mergeSort(arr,res,0,n-1);
+System.out.println(Arrays.toString(arr));
+}
+public static void mergeSort(int arr[],int res[],int low,int high){
+if(high<=low)
+return;
+int mid=low+(high-low)/2;
+mergeSort(arr,res,low,mid);
+mergeSort(arr,res,mid+1,high);
+merge(arr,res,low,mid,high);
+}
+public static void merge(int arr[],int res[],int low,int mid,int high)
+{
+int i=low,j=mid+1,k=low;
+while(i<=mid && j<=high)
+{
+if(arr[i]>arr[j])
+res[k++]=arr[i++];
+else
+res[k++]=arr[j++];
+}
+while(i<=mid)
+res[k++]=arr[i++];
+while(j<=high)
+res[k++]=arr[j++];
+for(int m=low;m<=high;m++)
+arr[m]=res[m];
+}
+}
+op:
+
+7
+10 20 30 40 50 60 70
+[70, 60, 50, 40, 30, 20, 10]
+
+
+QuickSort pivot[last]
+
+import java.util.Arrays;
+class QuickSort
+{
+    static int partition(int[] arr, int low, int high) {
+    int pivot = arr[high];
+    int i = low - 1;
+    for (int j = low; j < high; j++) {
+        if (arr[j] <= pivot) {
+            i++;
+            int temp = arr[i];
+            arr[i] = arr[j];
+            arr[j] = temp;
+        }
+    }
+    int temp = arr[i + 1];
+    arr[i + 1] = arr[high];
+    arr[high] = temp;
+    return i + 1;
+}
+
+    public static void quicksort(int[] a, int start, int end)
+    {
+        if (start >= end) {
+            return;
+        }
+
+        int pivot = partition(a, start, end);
+        quicksort(a, start, pivot - 1);
+        quicksort(a, pivot + 1, end);
+    }
+    public static void main(String[] args)
+    {
+        int[] a = { 9, -3, 5, 2, 6, 8, -6, 1, 3 };
+        quicksort(a, 0, a.length - 1);
+        System.out.println(Arrays.toString(a));
+    }
+}
+
+OP:
+
+[-6, -3, 1, 2, 3, 5, 6, 8, 9]
+
+QuickSort pivot[first]
+
+import java.util.Arrays;
+class QuickSort
+{
+    static int partition(int[] arr, int low, int high) {
+    int pivot = arr[high];
+    int i = low - 1;
+    for (int j = low; j < high; j++) {
+        if (arr[j] <= pivot) {
+            i++;
+            int temp = arr[i];
+            arr[i] = arr[j];
+            arr[j] = temp;
+        }
+    }
+    int temp = arr[i + 1];
+    arr[i + 1] = arr[high];
+    arr[high] = temp;
+    return i + 1;
+}
+
+    public static void quicksort(int[] a, int start, int end)
+    {
+        if (start >= end) {
+            return;
+        }
+
+        int pivot = partition(a, start, end);
+        quicksort(a, start, pivot - 1);
+        quicksort(a, pivot + 1, end);
+    }
+    public static void main(String[] args)
+    {
+        int[] a = { 9, -3, 5, 2, 6, 8, -6, 1, 3 };
+        quicksort(a, 0, a.length - 1);
+        System.out.println(Arrays.toString(a));
+    }
+}
+op:
+
+[-6, -3, 1, 2, 3, 5, 6, 8, 9]
