@@ -1,0 +1,316 @@
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+       Scanner sc=new Scanner(System.in);
+        Node head=null;
+        for(int i=0;i<5;i++){
+            int d=sc.nextInt();
+            head=insertBegin(head,d);
+        }
+        head=display(head);
+    }
+    public static Node insertBegin(Node head,int d){
+        Node nn=new Node(d);
+        if(head==null){
+            head=nn;
+            return head;
+        }
+        nn.next=head;
+        head=nn;
+        return head;
+    }
+        public static Node display(Node head){
+            Node temp=head;
+            if(head==null)
+                System.out.println("List is empty");
+            else{
+            while(temp!=null){
+                System.out.println(temp.data+"->");
+                temp=temp.next;
+            }   
+            }
+            return temp;
+        }
+    }
+class Node{
+    int data;
+    Node next;
+    public Node(int d){
+        data=d;
+        next=null;
+    }
+}
+    op:
+
+5 4 3 2 1
+1->
+2->
+3->
+4->
+5->
+
+
+
+
+hexadecimal conversion
+
+
+Hex/Decimal Conversion
+
+Hex	Binary	Decimal
+0	0	0
+1	1	1
+2	10	2
+3	11	3
+4	100	4
+5	101	5
+6	110	6
+7	111	7
+8	1000	8
+9	1001	9
+A	1010	10
+B	1011	11
+C	1100	12
+D	1101	13
+E	1110	14
+F	1111	15
+14	10100	20
+3F	111111	63
+
+
+
+
+node insertion
+
+
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+       Scanner sc=new Scanner(System.in);
+        Node head=null;
+        for(int i=0;i<5;i++){
+            int d=sc.nextInt();
+            head=insertBegin(head,d);
+        }
+        head=display(head);
+        int d=sc.nextInt();
+        head=insertEnd(head,d);
+        head=display(head);
+        d=sc.nextInt();
+        int pos=sc.nextInt();
+        head=insertMid(head,d,pos);
+        head=display(head);
+    }
+   
+    public static Node insertBegin(Node head,int d){
+        Node nn=new Node(d);
+        if(head==null){
+            head=nn;
+            return head;
+        }
+        nn.next=head;
+        head=nn;
+        return head;
+    }
+     public static Node insertEnd(Node head,int d){
+         Node nn=new Node(d);
+        if(head==null){
+            head=nn;
+            return head;
+        }
+        Node temp=head;
+        while(temp.next!=null)
+            temp=temp.next;
+        temp.next=nn;
+        return head;
+    }
+    public static Node insertMid(Node head,int d,int pos){
+        Node nn=new Node(d);
+        if(head==null){
+            head=nn;
+            return head;
+        }
+        int count=0;
+        Node temp=head;
+        while(temp!=null){
+            count++;
+            temp=temp.next;
+        }
+        if(pos>count+1 || pos<1){
+            System.out.println("Impossible");
+            return head;
+        }
+        if(pos==1){
+            head=insertBegin(head,d);
+            return head;
+        }
+        if(pos==count+1 ){
+            head=insertEnd(head,d);
+            return head;
+        }
+        Node temp1=head;
+        for(int i=0;i<pos-2;i++)
+            temp1=temp1.next;
+        nn.next=temp1.next;
+        temp1.next=nn;
+        return head;
+    }
+   
+        public static Node display(Node head){
+            Node temp=head;
+            if(head==null)
+                System.out.println("List is empty");
+            else{
+            while(temp!=null){
+                System.out.print(temp.data);
+                temp=temp.next;
+                if(temp!=null){
+                    System.out.print("->");
+                }
+            }  
+            }
+            return head;
+        }
+    }
+class Node{
+    int data;
+    Node next;
+    public Node(int d){
+        data=d;
+        next=null;
+    }
+}
+
+
+op:
+
+10 20 30 40 50
+50->40->30->20->10
+60
+50->40->30->20->10->60
+70
+1
+70->50->40->30->20->10->60
+
+DELETE AT BEGIN 
+
+
+import java.util.Scanner;
+class Main {
+    public static void main(String[] args) {
+       Scanner sc=new Scanner(System.in);
+        Node head=null;
+        for(int i=0;i<5;i++){
+            int d=sc.nextInt();
+            head=insertBegin(head,d);
+        }
+        head=display(head);
+        int d=sc.nextInt();
+        head=insertEnd(head,d);
+        head=display(head);
+        d=sc.nextInt();
+        int pos=sc.nextInt();
+        head=insertMid(head,d,pos);
+        head=display(head);
+        head=deleteBegin(head);
+        head=display(head);
+    }
+    public static Node deleteBegin(Node head){
+        if(head==null)
+        {
+            System.out.println("head id empty");
+        }
+        else
+        head=head.next;
+        return head;
+    }
+    
+
+    public static Node insertBegin(Node head,int d){
+        Node nn=new Node(d);
+        if(head==null){
+            head=nn;
+            return head;
+        }
+        nn.next=head;
+        head=nn;
+        return head;
+    }
+     public static Node insertEnd(Node head,int d){
+         Node nn=new Node(d);
+        if(head==null){
+            head=nn;
+            return head;
+        }
+        Node temp=head;
+        while(temp.next!=null)
+            temp=temp.next;
+        temp.next=nn;
+        return head;
+    }
+    public static Node insertMid(Node head,int d,int pos){
+        Node nn=new Node(d);
+        if(head==null){
+            head=nn;
+            return head;
+        }
+        int count=0;
+        Node temp=head;
+        while(temp!=null){
+            count++;
+            temp=temp.next;
+        }
+        if(pos>count+1 || pos<1){
+            System.out.println("Impossible");
+            return head;
+        }
+        if(pos==1){
+            head=insertBegin(head,d);
+            return head;
+        }
+        if(pos==count+1 ){
+            head=insertEnd(head,d);
+            return head;
+        }
+        Node temp1=head;
+        for(int i=0;i<pos-2;i++)
+            temp1=temp1.next;
+        nn.next=temp1.next;
+        temp1.next=nn;
+        return head;
+    }
+   
+        public static Node display(Node head){
+            Node temp=head;
+            if(head==null)
+                System.out.println("List is empty");
+            else{
+            while(temp!=null){
+                System.out.print(temp.data);
+                temp=temp.next;
+                if(temp!=null){
+                    System.out.print("->");
+                }
+            }  
+            }
+            return head;
+        }
+    }
+class Node{
+    int data;
+    Node next;
+    public Node(int d){
+        data=d;
+        next=null;
+    }
+}
+
+OP:
+
+5 4 3 2 1
+1->2->3->4->5
+6
+1->2->3->4->5->6
+4
+4
+1->2->3->4->4->5->62->3->4->4->5->6
